@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import express from 'express';
 import multer from 'multer';
-import Database from 'better-sqlite3';
+import { DatabaseSync } from 'node:sqlite';
 import Anthropic from '@anthropic-ai/sdk';
 import crypto from 'crypto';
 import fs from 'fs';
@@ -21,7 +21,7 @@ const ADMIN="<!DOCTYPE html><html lang=\"ko\"><head><meta charset=\"utf-8\"><met
 const DD=process.env.DATA_DIR||'.';
 const UP=path.join(DD,'uploads');
 fs.mkdirSync(UP, { recursive: true });
-const db = new Database(path.join(DD,'data.db'));
+const db = new DatabaseSync(path.join(DD,'data.db'));
 db.exec(`CREATE TABLE IF NOT EXISTS orders(id INTEGER PRIMARY KEY, token TEXT UNIQUE, name TEXT, age TEXT, sex TEXT, skin TEXT, concerns TEXT, note TEXT,
  plan TEXT, price INTEGER, depositor TEXT, coupon TEXT, status TEXT, report TEXT, err TEXT, photos TEXT, created INTEGER)`);
 const ai = new Anthropic();
