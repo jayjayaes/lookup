@@ -1,0 +1,9 @@
+# Lookup — never commit secrets or customer data
+.env
+.env.local
+node_modules/
+data.db
+data.db-journal
+uploads/
+*.log
+.DS_Store
